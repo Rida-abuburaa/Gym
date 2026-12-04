@@ -4,7 +4,7 @@
     {
         public string? Photo { get; set; }
 
-        public ICollection<MemberShip> Membershipssubscribtion { get; set; } = default!;
+        public ICollection<MemberShip> Membersubscribtion { get; set; } = default!;
 
     }
 }

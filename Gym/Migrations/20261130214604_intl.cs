@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Gym.Migrations
 {
     /// <inheritdoc />
-    public partial class Inti : Migration
+    public partial class intl : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -34,7 +34,6 @@ namespace Gym.Migrations
                     table.PrimaryKey("PK_Members", x => x.Id);
                     table.CheckConstraint("GymUser_EmailCheck", "[Email] LIKE '%@%.com'");
                     table.CheckConstraint("GymUser_PhoneCheck", "LEN ([Phone])= 11 AND ([Phone] LIKE '010%' or [Phone] LIKE '011%' or [Phone] LIKE '012%' or [Phone] LIKE '015%')");
-                    table.CheckConstraint("PlanDurtionCkeck", "DurationDays Between 1 and 365");
                 });
 
             migrationBuilder.CreateTable(
@@ -48,12 +47,13 @@ namespace Gym.Migrations
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     DurationDays = table.Column<int>(type: "int", nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GETDATE()"),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Plans", x => x.Id);
+                    table.CheckConstraint("PlanDurationCkeck", "DurationDays BETWEEN 1 AND 365");
                 });
 
             migrationBuilder.CreateTable(

@@ -93,8 +93,6 @@ namespace Gym.Migrations
                             t.HasCheckConstraint("GymUser_EmailCheck", "[Email] LIKE '%@%.com'");
 
                             t.HasCheckConstraint("GymUser_PhoneCheck", "LEN ([Phone])= 11 AND ([Phone] LIKE '010%' or [Phone] LIKE '011%' or [Phone] LIKE '012%' or [Phone] LIKE '015%')");
-
-                            t.HasCheckConstraint("PlanDurtionCkeck", "DurationDays Between 1 and 365");
                         });
                 });
 
@@ -144,7 +142,9 @@ namespace Gym.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -168,7 +168,10 @@ namespace Gym.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Plans");
+                    b.ToTable("Plans", t =>
+                        {
+                            t.HasCheckConstraint("PlanDurationCkeck", "DurationDays BETWEEN 1 AND 365");
+                        });
                 });
 
             modelBuilder.Entity("Gym.Entities.Session", b =>
@@ -294,7 +297,7 @@ namespace Gym.Migrations
             modelBuilder.Entity("Gym.Entities.MemberShip", b =>
                 {
                     b.HasOne("Gym.Entities.Member", "Member")
-                        .WithMany("Membershipssubscribtion")
+                        .WithMany("Membersubscribtion")
                         .HasForeignKey("MemberId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -323,7 +326,7 @@ namespace Gym.Migrations
 
             modelBuilder.Entity("Gym.Entities.Member", b =>
                 {
-                    b.Navigation("Membershipssubscribtion");
+                    b.Navigation("Membersubscribtion");
                 });
 
             modelBuilder.Entity("Gym.Entities.Plan", b =>

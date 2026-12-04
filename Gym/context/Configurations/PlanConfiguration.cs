@@ -4,16 +4,16 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Gym.context.Configurations
 {
-    public class PlanConfiguration : IEntityTypeConfiguration<Member>
+    public class PlanConfiguration :  IEntityTypeConfiguration<Plan>
     {
-        public void Configure(EntityTypeBuilder<Member> builder)
+        public void Configure(EntityTypeBuilder<Plan> builder)
         {
             builder.Property(x => x.CreatedAt)
                   .HasDefaultValueSql("GETDATE()");
 
             builder.ToTable(T =>
             {
-                T.HasCheckConstraint("PlanDurtionCkeck", "DurationDays Between 1 and 365");
+                T.HasCheckConstraint("PlanDurationCkeck", "DurationDays BETWEEN 1 AND 365");
                 
             });
         }
