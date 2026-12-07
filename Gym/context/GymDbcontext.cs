@@ -7,10 +7,15 @@ namespace Gym.context
 {
     public class GymDbcontext: DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+      
+
+       public GymDbcontext(DbContextOptions<GymDbcontext> options):base(options)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=Gym;Trusted_Connection=true;TrustServerCertificate=true");
         }
+
+
+
+
         #region
         protected override void OnModelCreating(ModelBuilder modelBuilder) //Fluent API
         {
