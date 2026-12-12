@@ -10,12 +10,12 @@ using System.Numerics;
 
 namespace Gym.Controllers
 {
-    public class PlanController1 : Controller
+    public class PlanController : Controller
     {
         private readonly IPlanRepositeris planRepo;
         private readonly IMemberShipRepository memberShipRepo;
 
-        public PlanController1(IPlanRepositeris planRepo , IMemberShipRepository memberShipRepo)
+        public PlanController(IPlanRepositeris planRepo , IMemberShipRepository memberShipRepo)
         {
             this.planRepo = planRepo;
             this.memberShipRepo = memberShipRepo;
@@ -66,7 +66,7 @@ namespace Gym.Controllers
         public async Task<IActionResult> Edit(int id ,EditPlanViewModel plan , CancellationToken ct)
         {
             var planDB = await planRepo.GetByIdAsync(id);
-            if (plan == null || !plan.IsActive)
+            if (planDB == null || !planDB.IsActive)
             {
                 return RedirectToAction(nameof(Index));
             }
